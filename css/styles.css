@@ -664,6 +664,103 @@ select.form-control { cursor: pointer; }
 /* ─── DIVIDER ─── */
 .section-divider { height: 1px; background: rgba(0,0,0,0.06); margin: 20px 0; }
 
+/* ─── ANIMACIONES DE ENTRADA ─────────────────────────────────────────────── */
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position: 600px 0; }
+}
+
+/* Toda la página entra con fade suave */
+.page-content {
+  animation: fadeIn 0.22s ease;
+}
+
+/* Cards y KPIs entran con slide-up escalonado */
+.kpi-card {
+  animation: fadeUp 0.3s ease both;
+}
+.kpi-card:nth-child(1) { animation-delay: 0.04s; }
+.kpi-card:nth-child(2) { animation-delay: 0.09s; }
+.kpi-card:nth-child(3) { animation-delay: 0.14s; }
+.kpi-card:nth-child(4) { animation-delay: 0.19s; }
+
+.card {
+  animation: fadeUp 0.28s ease both;
+}
+
+.chart-card {
+  animation: fadeUp 0.32s ease both;
+}
+
+/* Filas de tabla entran escalonadas (primeras 10) */
+tbody tr {
+  animation: fadeIn 0.2s ease both;
+}
+tbody tr:nth-child(1)  { animation-delay: 0.03s; }
+tbody tr:nth-child(2)  { animation-delay: 0.06s; }
+tbody tr:nth-child(3)  { animation-delay: 0.09s; }
+tbody tr:nth-child(4)  { animation-delay: 0.12s; }
+tbody tr:nth-child(5)  { animation-delay: 0.15s; }
+tbody tr:nth-child(6)  { animation-delay: 0.18s; }
+tbody tr:nth-child(7)  { animation-delay: 0.21s; }
+tbody tr:nth-child(8)  { animation-delay: 0.24s; }
+tbody tr:nth-child(9)  { animation-delay: 0.27s; }
+tbody tr:nth-child(10) { animation-delay: 0.30s; }
+
+/* Skeleton mejorado con shimmer */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px;
+  color: var(--gris-suave);
+  font-size: 13px;
+}
+
+.skeleton {
+  background: linear-gradient(90deg, #f0eaf8 25%, #e4d8f0 50%, #f0eaf8 75%);
+  background-size: 600px 100%;
+  animation: shimmer 1.4s infinite linear;
+  border-radius: 6px;
+}
+.skeleton-row {
+  height: 44px;
+  margin-bottom: 2px;
+}
+.skeleton-card {
+  height: 100px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+/* Transición suave al navegar entre secciones */
+.main-content {
+  animation: fadeIn 0.18s ease;
+}
+
+/* Sidebar nav items con transición más suave */
+.nav-item {
+  transition: background 0.2s ease, color 0.2s ease, padding-left 0.2s ease;
+}
+.nav-item:hover {
+  padding-left: 24px;
+}
+.nav-item.active {
+  padding-left: 22px;
+}
+
 /* ─── RESPONSIVE ─── */
 @media (max-width: 900px) {
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
