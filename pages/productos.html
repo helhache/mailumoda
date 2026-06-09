@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos — Mailu Moda</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+  <div class="topbar">
+    <h1 class="topbar-title">Productos / Catálogo</h1>
+    <div class="topbar-actions">
+      <button class="btn btn-primary" onclick="openModalNuevo()">+ Nuevo producto</button>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <div class="filter-bar">
+      <input type="text" class="search-input" id="search-input" placeholder="Buscar producto..." oninput="filterTable()">
+      <select class="form-control" id="filter-rubro" onchange="filterTable()" style="width:auto;min-width:140px">
+        <option value="">Todos los rubros</option>
+      </select>
+      <select class="form-control" id="filter-proveedor" onchange="filterTable()" style="width:auto;min-width:160px">
+        <option value="">Todos los proveedores</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Rubro</th>
+              <th>Proveedor</th>
+              <th>Colores</th>
+              <th>Talles</th>
+              <th>P. Lista</th>
+              <th>P. Venta</th>
+              <th>Ganancia</th>
+              <th>Stock</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="productos-tbody">
+            <tr><td colspan="10"><div class="loading"><div class="spinner"></div> Cargando...</div></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Nuevo/Editar Producto -->
+<div class="modal-overlay" id="modal-producto">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-titulo">Nuevo producto</h2>
+      <button class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="prod-id">
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label class="form-label">Nombre *</label>
+          <input type="text" class="form-control" id="prod-name" placeholder="Ej: Corpiño triangular">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Rubro / Categoría *</label>
+          <input type="text" class="form-control" id="prod-category" placeholder="Ej: Ropa íntima" list="rubros-list">
+          <datalist id="rubros-list"></datalist>
+        </div>
+      </div>
+      <div class="form-row form-row-3">
+        <div class="form-group">
+          <label class="form-label">Proveedor</label>
+          <input type="text" class="form-control" id="prod-supplier" placeholder="Nombre del proveedor" list="proveedores-list">
+          <datalist id="proveedores-list"></datalist>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Precio de lista *</label>
+          <input type="number" class="form-control" id="prod-list-price" placeholder="0" min="0" oninput="calcGanancia()">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Precio de venta *</label>
+          <input type="number" class="form-control" id="prod-sale-price" placeholder="0" min="0" oninput="calcGanancia()">
+        </div>
+      </div>
+      <div style="background:var(--morado-extra-claro);border-radius:8px;padding:10px 14px;margin-bottom:16px;font-size:13px">
+        Ganancia: <strong id="ganancia-preview" style="color:var(--morado-principal)">$0</strong>
+      </div>
+
+      <div class="modal-section-title">Variantes (color + talle + cantidad)</div>
+      <div class="form-hint" style="margin-bottom:10px">Dejá "Talle" en blanco para productos sin talle (accesorios).</div>
+      <div class="variants-container" id="variants-container"></div>
+      <button class="add-variant-btn" onclick="addVariantRow()">＋ Agregar variante</button>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-producto')">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar" onclick="guardarProducto()">Guardar producto</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/productos.js"></script>
+</body>
+</html>

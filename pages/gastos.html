@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gastos — Mailu Moda</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+  <div class="topbar">
+    <h1 class="topbar-title">Gastos</h1>
+  </div>
+
+  <div class="page-content">
+
+    <!-- Formulario rápido -->
+    <div class="quick-form">
+      <div class="form-group">
+        <label class="form-label">Fecha</label>
+        <input type="date" class="form-control" id="gasto-fecha">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Categoría</label>
+        <select class="form-control" id="gasto-categoria"></select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Monto</label>
+        <input type="number" class="form-control" id="gasto-monto" placeholder="0" min="0">
+      </div>
+      <div class="form-group" style="flex:2">
+        <label class="form-label">Descripción (opcional)</label>
+        <input type="text" class="form-control" id="gasto-descripcion" placeholder="Detalle del gasto">
+      </div>
+      <button class="btn btn-primary" onclick="agregarGasto()" style="align-self:flex-end">+ Agregar</button>
+    </div>
+
+    <!-- Filtro período -->
+    <div class="date-filter">
+      <label>Desde</label>
+      <input type="date" id="filter-from" class="form-control" onchange="loadGastos()">
+      <span class="date-filter-sep">—</span>
+      <label>Hasta</label>
+      <input type="date" id="filter-to" class="form-control" onchange="loadGastos()">
+    </div>
+
+    <div class="card">
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Categoría</th>
+              <th>Descripción</th>
+              <th>Monto</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="gastos-tbody">
+            <tr><td colspan="5"><div class="loading"><div class="spinner"></div> Cargando...</div></td></tr>
+          </tbody>
+          <tfoot>
+            <tr style="background:#fafafa">
+              <td colspan="3" style="padding:12px 14px;font-weight:700;color:var(--morado-oscuro)">Total del período</td>
+              <td style="padding:12px 14px;font-size:16px;font-weight:800;color:var(--rojo)" id="total-gastos">$0</td>
+              <td></td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/gastos.js"></script>
+</body>
+</html>

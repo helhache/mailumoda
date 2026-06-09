@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ventas — Mailu Moda</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+  <div class="topbar">
+    <h1 class="topbar-title">Ventas</h1>
+    <div class="topbar-actions">
+      <button class="btn btn-primary" onclick="openModalNuevaVenta()">+ Nueva venta</button>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <!-- Cuotas pendientes de la semana -->
+    <div id="cuotas-semana-banner"></div>
+
+    <div class="filter-bar">
+      <input type="text" class="search-input" id="search-input" placeholder="Buscar cliente..." oninput="filterVentas()">
+      <input type="date" class="form-control" id="filter-from" onchange="filterVentas()" style="width:auto">
+      <input type="date" class="form-control" id="filter-to"   onchange="filterVentas()" style="width:auto">
+      <select class="form-control" id="filter-estado" onchange="filterVentas()" style="width:auto;min-width:130px">
+        <option value="">Todos</option>
+        <option value="active">Activas</option>
+        <option value="cancelled">Canceladas</option>
+      </select>
+    </div>
+
+    <div class="sales-grid" id="ventas-grid">
+      <div class="loading" style="grid-column:1/-1"><div class="spinner"></div> Cargando...</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal Nueva/Editar Venta -->
+<div class="modal-overlay" id="modal-venta">
+  <div class="modal modal-lg">
+    <div class="modal-header">
+      <h2 class="modal-title" id="modal-venta-titulo">Nueva venta</h2>
+      <button class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="venta-id">
+
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label class="form-label">Cliente *</label>
+          <input type="text" class="form-control" id="venta-cliente" placeholder="Nombre del cliente">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Fecha *</label>
+          <input type="date" class="form-control" id="venta-fecha">
+        </div>
+      </div>
+
+      <div class="form-row form-row-2">
+        <div class="form-group">
+          <label class="form-label">Método de pago *</label>
+          <select class="form-control" id="venta-metodo"></select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Modalidad</label>
+          <label class="toggle" style="margin-top:8px">
+            <input type="checkbox" id="venta-cuotas" onchange="toggleCuotas()">
+            <span class="toggle-track"></span>
+            <span class="toggle-label">Pago en 2 cuotas</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Cuotas fields -->
+      <div id="cuotas-fields" style="display:none">
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label">Fecha 1° cuota</label>
+            <input type="date" class="form-control" id="cuota1-fecha">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Monto 1° cuota</label>
+            <input type="number" class="form-control" id="cuota1-monto" placeholder="0" oninput="recalcCuotas()">
+          </div>
+        </div>
+        <div class="form-row form-row-2">
+          <div class="form-group">
+            <label class="form-label">Fecha 2° cuota</label>
+            <input type="date" class="form-control" id="cuota2-fecha">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Monto 2° cuota</label>
+            <input type="number" class="form-control" id="cuota2-monto" placeholder="0" oninput="recalcCuotas()">
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-section-title">Productos vendidos</div>
+
+      <div id="items-container"></div>
+      <button class="add-variant-btn" onclick="addItemRow()">＋ Agregar producto</button>
+
+      <div style="background:var(--morado-extra-claro);border-radius:8px;padding:12px 16px;margin-top:16px;display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:14px;font-weight:600;color:var(--morado-oscuro)">Total</span>
+        <span style="font-size:22px;font-weight:800;color:var(--morado-principal)" id="total-preview">$0</span>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-venta')">Cancelar</button>
+      <button class="btn btn-primary" id="btn-guardar-venta" onclick="guardarVenta()">Registrar venta</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal detalle venta -->
+<div class="modal-overlay" id="modal-detalle">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Detalle de venta</h2>
+      <button class="modal-close">✕</button>
+    </div>
+    <div class="modal-body" id="detalle-body"></div>
+    <div class="modal-footer" id="detalle-footer"></div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/ventas.js"></script>
+</body>
+</html>

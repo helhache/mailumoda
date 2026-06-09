@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stock — Mailu Moda</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+  <div class="topbar">
+    <h1 class="topbar-title">Stock</h1>
+  </div>
+
+  <div class="page-content">
+
+    <div class="filter-bar">
+      <input type="text" class="search-input" id="search-input" placeholder="Buscar producto..." oninput="filterStock()">
+      <label class="toggle" style="margin-left:4px">
+        <input type="checkbox" id="toggle-bajo" onchange="filterStock()">
+        <span class="toggle-track"></span>
+        <span class="toggle-label">⚠ Solo stock bajo</span>
+      </label>
+    </div>
+
+    <div id="stock-container">
+      <div class="loading"><div class="spinner"></div> Cargando...</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal ajuste de stock -->
+<div class="modal-overlay" id="modal-ajuste">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 class="modal-title">Ajustar stock</h2>
+      <button class="modal-close">✕</button>
+    </div>
+    <div class="modal-body">
+      <p id="ajuste-descripcion" style="font-size:13.5px;color:var(--gris-suave);margin-bottom:16px"></p>
+      <div class="form-group">
+        <label class="form-label">Cantidad actual</label>
+        <input type="number" class="form-control" id="ajuste-qty" min="0" placeholder="0">
+        <div class="form-hint">Ingresá la cantidad real en stock</div>
+      </div>
+      <input type="hidden" id="ajuste-variant-id">
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="closeModal('modal-ajuste')">Cancelar</button>
+      <button class="btn btn-primary" onclick="guardarAjuste()">Guardar ajuste</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/stock.js"></script>
+</body>
+</html>

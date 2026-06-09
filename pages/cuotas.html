@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cuotas — Mailu Moda</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+  <div class="topbar">
+    <h1 class="topbar-title">Cuotas pendientes</h1>
+  </div>
+
+  <div class="page-content">
+
+    <div id="cuotas-pendientes-section">
+      <div class="loading"><div class="spinner"></div> Cargando...</div>
+    </div>
+
+    <div class="section-divider"></div>
+
+    <div class="card-title" style="margin-bottom:12px">✅ Cobradas este mes</div>
+    <div class="card">
+      <div id="cuotas-cobradas-section">
+        <div class="loading"><div class="spinner"></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/cuotas.js"></script>
+</body>
+</html>

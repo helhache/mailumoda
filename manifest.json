@@ -1,0 +1,16 @@
+{
+  "name": "Mailu Moda",
+  "short_name": "Mailu",
+  "description": "Sistema administrativo Mailu Moda",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#F0EAF8",
+  "theme_color": "#4A3060",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%234A3060'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%23C9A84C' font-family='serif' font-weight='bold'>M</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Mailu Moda</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#4A3060">
+</head>
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+  <div class="topbar">
+    <h1 class="topbar-title">Dashboard</h1>
+    <div class="topbar-actions">
+      <button class="btn btn-secondary btn-sm" onclick="exportPDF()">📄 PDF</button>
+      <button class="btn btn-secondary btn-sm" onclick="exportExcel()">📊 Excel</button>
+    </div>
+  </div>
+
+  <div class="page-content">
+
+    <!-- Filtro de fechas -->
+    <div class="date-filter">
+      <label>Desde</label>
+      <input type="date" id="date-from" class="form-control">
+      <span class="date-filter-sep">—</span>
+      <label>Hasta</label>
+      <input type="date" id="date-to" class="form-control">
+      <button class="btn btn-primary btn-sm" onclick="loadDashboard()">Aplicar</button>
+      <button class="btn btn-secondary btn-sm" onclick="setCurrentMonth()">Este mes</button>
+    </div>
+
+    <!-- KPIs -->
+    <div class="kpi-grid" id="kpi-grid">
+      <div class="loading"><div class="spinner"></div></div>
+    </div>
+
+    <!-- Gráficos -->
+    <div class="charts-grid charts-grid-3" id="charts-section">
+      <div class="chart-card">
+        <div class="chart-title">Ventas por día</div>
+        <div class="chart-container" style="height:220px">
+          <canvas id="chart-daily"></canvas>
+        </div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-title">Ventas por rubro</div>
+        <div class="chart-container" style="height:220px">
+          <canvas id="chart-rubros"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <div class="chart-card" style="margin-top:18px">
+      <div class="chart-title">Top productos más vendidos</div>
+      <div id="chart-top-productos"></div>
+    </div>
+
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/utils.js"></script>
+<script src="js/layout.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.0/package/dist/xlsx.full.min.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Configuración — Mailu Moda</title>
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body>
+
+<div id="sidebar-container"></div>
+
+<div class="main-content">
+  <div class="topbar">
+    <h1 class="topbar-title">Configuración</h1>
+  </div>
+
+  <div class="page-content">
+    <div style="max-width:640px;display:flex;flex-direction:column;gap:20px">
+
+      <!-- Stock mínimo -->
+      <div class="card">
+        <div class="card-title">📦 Stock mínimo global</div>
+        <p style="font-size:13px;color:var(--gris-suave);margin-bottom:14px">
+          Cantidad mínima por variante. Por debajo de este número, la variante se marca en rojo con ⚠.
+        </p>
+        <div style="display:flex;gap:10px;align-items:flex-end">
+          <div class="form-group" style="margin:0;flex:1;max-width:160px">
+            <label class="form-label">Unidades mínimas</label>
+            <input type="number" class="form-control" id="min-stock-val" min="1" max="50" placeholder="3">
+          </div>
+          <button class="btn btn-primary" onclick="saveMinStock()">Guardar</button>
+        </div>
+      </div>
+
+      <!-- Métodos de pago -->
+      <div class="card">
+        <div class="card-title">💳 Métodos de pago</div>
+        <p style="font-size:13px;color:var(--gris-suave);margin-bottom:14px">
+          Los métodos disponibles al registrar una venta.
+        </p>
+        <div class="settings-list" id="payment-methods-list"></div>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <input type="text" class="form-control" id="new-payment-method" placeholder="Nuevo método..." style="flex:1">
+          <button class="btn btn-primary" onclick="addPaymentMethod()">+ Agregar</button>
+        </div>
+      </div>
+
+      <!-- Categorías de gastos -->
+      <div class="card">
+        <div class="card-title">💰 Categorías de gastos</div>
+        <p style="font-size:13px;color:var(--gris-suave);margin-bottom:14px">
+          Las categorías disponibles al registrar un gasto.
+        </p>
+        <div class="settings-list" id="expense-categories-list"></div>
+        <div style="display:flex;gap:10px;margin-top:12px">
+          <input type="text" class="form-control" id="new-expense-cat" placeholder="Nueva categoría..." style="flex:1">
+          <button class="btn btn-primary" onclick="addExpenseCategory()">+ Agregar</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../js/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/layout.js"></script>
+<script src="../js/configuracion.js"></script>
+</body>
+</html>
