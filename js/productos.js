@@ -223,21 +223,26 @@ async function guardarProducto() {
 // ─── Eliminar producto ────────────────────────────────────────────────────────
 
 async function eliminarProducto(id, nombre) {
-  if (!confirm(`¿Eliminar "${nombre}"?\n\nSe eliminarán también todas sus variantes de stock.\nSi el producto tiene ventas registradas no podrá eliminarse.`)) return
+  if (!confirm(`¿Eliminar "${nombre}"?\n\nSe eliminarán también todas sus variantes de stock.\nSi el producto tiene ventas activas no podrá eliminarse.`)) return
 
   // Verificar si tiene ventas asociadas (via sale_items → product_variants)
   const { data: variants } = await db.from('product_variants').select('id').eq('product_id', id)
   const variantIds = (variants || []).map(v => v.id)
 
   if (variantIds.length > 0) {
-    const { count } = await db.from('sale_items')
-      .select('id', { count: 'exact', head: true })
+    // Solo bloquear si hay ventas ACTIVAS (las canceladas no impiden borrar)
+    const { data: activeSaleItems } = await db.from('sale_items')
+      .select('sale_id, sales!inner(status)')
       .in('variant_id', variantIds)
+      .eq('sales.status', 'active')
 
-    if (count > 0) {
-      showToast(`"${nombre}" tiene ventas registradas y no puede eliminarse`, 'error')
+    if (activeSaleItems && activeSaleItems.length > 0) {
+      showToast(`"${nombre}" tiene ventas activas y no puede eliminarse. Cancelá las ventas primero.`, 'error')
       return
     }
+
+    // Limpiar sale_items de ventas ya canceladas antes de borrar
+    await db.from('sale_items').delete().in('variant_id', variantIds)
   }
 
   const { error } = await db.from('products').delete().eq('id', id)

@@ -89,7 +89,10 @@ function renderVentas(ventas) {
         <div style="margin-top:6px">${statusBadge}</div>
         <div class="sale-actions">
           <button class="btn btn-secondary btn-xs" onclick="verDetalle('${v.id}')">Ver detalle</button>
-          ${v.status === 'active' ? `<button class="btn btn-danger btn-xs" onclick="cancelarVenta('${v.id}')">Cancelar</button>` : ''}
+          ${v.status === 'active'
+            ? `<button class="btn btn-danger btn-xs" onclick="cancelarVenta('${v.id}')">Cancelar</button>`
+            : `<button class="btn btn-danger btn-xs" onclick="eliminarVenta('${v.id}', '${v.client_name.replace(/'/g, "\\'")}')">🗑 Eliminar</button>`
+          }
         </div>
       </div>`
   }).join('')
@@ -327,6 +330,23 @@ async function cancelarVenta(id) {
   }
 
   showToast('Venta cancelada y stock repuesto')
+  await loadVentas()
+}
+
+// ─── Eliminar venta (solo canceladas) ────────────────────────────────────────
+
+async function eliminarVenta(id, cliente) {
+  if (!confirm(`¿Eliminar definitivamente la venta de "${cliente}"?\n\nEsta acción no se puede deshacer.`)) return
+
+  // Primero eliminar los items (no hay CASCADE en sale_items)
+  const { error: itemsErr } = await db.from('sale_items').delete().eq('sale_id', id)
+  if (itemsErr) { showToast('Error al eliminar items: ' + itemsErr.message, 'error'); return }
+
+  // Luego eliminar la venta
+  const { error } = await db.from('sales').delete().eq('id', id)
+  if (error) { showToast('Error al eliminar: ' + error.message, 'error'); return }
+
+  showToast('Venta eliminada correctamente')
   await loadVentas()
 }
 
